@@ -1,4 +1,73 @@
-package PACKAGE_NAME;
+package com.jhon.crud_java;
 
-public class CONTROLLER_NAME {
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
+
+import java.io.File;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class FXPrincipalController implements Initializable {
+
+    @FXML
+    private ComboBox<String> cbsexo = new ComboBox<>();
+    private File selectedfile;
+    @FXML
+    private TextField txtnombreImagen;
+    @FXML
+    private ImageView vistaImagen;
+
+    @FXML
+    private TextField txtNombres;
+    @FXML
+    private TextField txtApellidos;
+    @FXML
+    private TextField txtEdad;
+    @FXML
+    private DatePicker datenacimiento;
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        Clases.CUsuarios objetoUsuarios = new Clases.CUsuarios();
+        objetoUsuarios.MostarSexoCombo(cbsexo);
+    }
+
+    @FXML
+    private void openFileChooser(ActionEvent event){
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Seleccionar Imagen");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.gif")
+        );
+        selectedfile = fileChooser.showOpenDialog(null);
+
+        if(selectedfile != null){
+            System.out.println(selectedfile.toString());
+            txtnombreImagen.setText("Imagen Seleccionada: "+ selectedfile.getName());
+
+            try{
+                Image image =  new Image(selectedfile.toURI().toString());
+                vistaImagen.setImage(image);
+            }catch (Exception e){
+                txtnombreImagen.setText("Error al cargar imagen");
+            }
+
+        }else {
+            txtnombreImagen.setText("Error de selección");
+        }
+    }
+
+    @FXML
+    private void guardarUsuario(ActionEvent event){
+        Clases.CUsuarios objetoUsuarios = new Clases.CUsuarios();
+        objetoUsuarios.AgregarUsuario(txtNombres, txtApellidos, cbsexo, txtEdad, datenacimiento, selectedfile);
+
+    }
 }

@@ -1,14 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
-
+<AnchorPane prefHeight="587.0" prefWidth="771.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jhon.crud_java.FXPrincipalController">
+   <children>
+      <Pane layoutX="20.0" layoutY="14.0" prefHeight="562.0" prefWidth="242.0" style="-fx-border-color: ABA7A7;">
+         <children>
+            <Label layoutX="10.0" layoutY="18.0" text="Id:" />
+            <Label layoutX="10.0" layoutY="49.0" text="Nombres:" />
+            <Label layoutX="10.0" layoutY="79.0" text="Apellidos:" />
+            <Label layoutX="10.0" layoutY="109.0" text="Sexo:" />
+            <Label layoutX="10.0" layoutY="140.0" text="Edad:" />
+            <Label layoutX="10.0" layoutY="169.0" text="F.Nacimiento" />
+            <TextField layoutX="99.0" layoutY="14.0" prefHeight="25.0" prefWidth="130.0" />
+            <TextField fx:id="txtNombres" layoutX="99.0" layoutY="45.0" prefHeight="25.0" prefWidth="130.0" />
+            <TextField fx:id="txtApellidos" layoutX="99.0" layoutY="75.0" prefHeight="25.0" prefWidth="130.0" />
+            <TextField fx:id="txtEdad" layoutX="99.0" layoutY="136.0" prefHeight="25.0" prefWidth="130.0" />
+            <ComboBox fx:id="cbsexo" layoutX="99.0" layoutY="105.0" prefHeight="25.0" prefWidth="130.0" />
+            <DatePicker fx:id="datenacimiento" layoutX="99.0" layoutY="165.0" prefHeight="25.0" prefWidth="130.0" />
+            <Pane layoutX="12.0" layoutY="203.0" prefHeight="268.0" prefWidth="219.0" style="-fx-border-color: ABA7A7;">
+               <children>
+                  <Label layoutX="10.0" layoutY="10.0" text="Seleccione Imagen" />
+                  <Button layoutX="18.0" layoutY="32.0" mnemonicParsing="false" onAction="#openFileChooser" prefHeight="25.0" prefWidth="182.0" text="Explorar" />
+                  <Label layoutX="10.0" layoutY="64.0" text="Nombre de la Imagen" />
+                  <TextField fx:id="txtnombreImagen" layoutX="10.0" layoutY="88.0" prefHeight="25.0" prefWidth="182.0" />
+                  <ImageView fx:id="vistaImagen" fitHeight="130.0" fitWidth="168.0" layoutX="25.0" layoutY="125.0" pickOnBounds="true" preserveRatio="true" />
+               </children>
+            </Pane>
+            <Button layoutX="13.0" layoutY="482.0" mnemonicParsing="false" onAction="#guardarUsuario" prefHeight="25.0" prefWidth="219.0" text="Guardar" />
+            <Button layoutX="13.0" layoutY="517.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="100.0" text="Modificar" />
+            <Button layoutX="129.0" layoutY="517.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="100.0" text="Eliminar" />
+         </children>
+      </Pane>
+      <TableView layoutX="278.0" layoutY="14.0" prefHeight="562.0" prefWidth="484.0" />
+   </children>
 </AnchorPane>
