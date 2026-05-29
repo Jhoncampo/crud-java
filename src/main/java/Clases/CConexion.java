@@ -10,7 +10,7 @@ public class CConexion {
     Connection conectar = null;
 
     String usuario = "root";
-    String contrasena = "contrasena";
+    String contrasena = "root";
     String db = "busuarios";
     String ip = "localhost";
     String puerto = "3306";
@@ -21,7 +21,7 @@ public class CConexion {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             conectar = DriverManager.getConnection(cadena, usuario, contrasena);
-            showAlert("Mensaje", "Se conectó a la base de datos");
+           // showAlert("Mensaje", "Se conectó a la base de datos");
 
         }catch (Exception e){
             showAlert("Mensaje", "No se conectó a la base de datos, error: "+e.toString());
@@ -40,7 +40,7 @@ public class CConexion {
         try{
             if (conectar != null && !conectar.isClosed()){
                 conectar.close();
-                showAlert("Mensaje", "Conexión Cerrada");
+              //  showAlert("Mensaje", "Conexión Cerrada");
             }
         }catch (Exception e){
             showAlert("Mensaje", "Error al cerrar conexión, error:"+ e.toString());

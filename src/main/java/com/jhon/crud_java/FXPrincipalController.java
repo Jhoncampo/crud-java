@@ -5,9 +5,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.FileChooser;
 
 import java.io.File;
@@ -33,10 +35,16 @@ public class FXPrincipalController implements Initializable {
     @FXML
     private DatePicker datenacimiento;
 
+    @FXML
+    private TableView<Object[]> tbUsuarios;
+    @FXML
+    private TextField txtid;
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         Clases.CUsuarios objetoUsuarios = new Clases.CUsuarios();
         objetoUsuarios.MostarSexoCombo(cbsexo);
+        objetoUsuarios.MostrarUsuarios(tbUsuarios);
     }
 
     @FXML
@@ -67,7 +75,28 @@ public class FXPrincipalController implements Initializable {
     @FXML
     private void guardarUsuario(ActionEvent event){
         Clases.CUsuarios objetoUsuarios = new Clases.CUsuarios();
-        objetoUsuarios.AgregarUsuario(txtNombres, txtApellidos, cbsexo, txtEdad, datenacimiento, selectedfile);
+        objetoUsuarios.AgregarUsuario( txtNombres, txtApellidos, cbsexo, txtEdad, datenacimiento, selectedfile);
+        tbUsuarios.getColumns().clear();
+        tbUsuarios.getItems().clear();
+        objetoUsuarios.MostrarUsuarios(tbUsuarios);
+
+    }
+
+    @FXML
+    private void seleccionarUsuario(MouseEvent event){
+        Clases.CUsuarios objetoUsuarios = new Clases.CUsuarios();
+        objetoUsuarios.SeleccionarUsuario(tbUsuarios, txtid, txtNombres, txtApellidos, cbsexo, txtEdad, datenacimiento, vistaImagen, selectedfile);
+
+    }
+
+    @FXML
+    private void modificarUsuario(ActionEvent event){
+        Clases.CUsuarios objetoUsuarios = new Clases.CUsuarios();
+        objetoUsuarios.ModificarUsuario(txtid, txtNombres, txtApellidos, cbsexo, txtEdad, datenacimiento, selectedfile);
+
+        tbUsuarios.getColumns().clear();
+        tbUsuarios.getItems().clear();
+        objetoUsuarios.MostrarUsuarios(tbUsuarios);
 
     }
 }
