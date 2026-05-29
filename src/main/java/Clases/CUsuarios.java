@@ -222,6 +222,33 @@ public class CUsuarios {
         }
     }
 
+    public void EliminarUsuario(TextField id){
+        CConexion objetoConexion = new CConexion();
+        String consulta = "DELETE FROM usuarios WHERE id=?;";
+        try{
+            CallableStatement cs = objetoConexion.estableceConexion().prepareCall(consulta);
+            cs.setInt(1, Integer.parseInt(id.getText()));
+            cs.execute();
+            showAlert("Información", "Eliminado correctamente");
+        }catch (Exception e){
+            showAlert("ERROR", "ERROR: "+e.toString());
+        }finally {
+            objetoConexion.cerrarConexion();
+        }
+
+
+    }
+
+    public void LimpiarCampos(TextField id, TextField nombres, TextField apellidos, ComboBox<String> combosexo, TextField edad, DatePicker fnacimiento, File foto){
+        id.setText("");
+        nombres.setText("");
+        apellidos.setText("");
+
+        edad.setText("");
+        fnacimiento.setValue(LocalDate.now());
+
+    }
+
     private void showAlert(String title, String content){
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

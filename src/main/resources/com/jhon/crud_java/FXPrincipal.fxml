@@ -14,7 +14,7 @@
             <Label layoutX="10.0" layoutY="109.0" text="Sexo:" />
             <Label layoutX="10.0" layoutY="140.0" text="Edad:" />
             <Label layoutX="10.0" layoutY="169.0" text="F.Nacimiento" />
-            <TextField fx:id="txtid" disable="true" layoutX="99.0" layoutY="14.0" prefHeight="25.0" prefWidth="130.0" />
+            <TextField fx:id="txtid"  layoutX="99.0" layoutY="14.0" prefHeight="25.0" prefWidth="130.0" />
             <TextField fx:id="txtNombres" layoutX="99.0" layoutY="45.0" prefHeight="25.0" prefWidth="130.0" />
             <TextField fx:id="txtApellidos" layoutX="99.0" layoutY="75.0" prefHeight="25.0" prefWidth="130.0" />
             <TextField fx:id="txtEdad" layoutX="99.0" layoutY="136.0" prefHeight="25.0" prefWidth="130.0" />
@@ -31,7 +31,7 @@
             </Pane>
             <Button layoutX="13.0" layoutY="482.0" mnemonicParsing="false" onAction="#guardarUsuario" prefHeight="25.0" prefWidth="219.0" text="Guardar" />
             <Button layoutX="13.0" layoutY="517.0" mnemonicParsing="false" onAction="#modificarUsuario" prefHeight="25.0" prefWidth="100.0" text="Modificar" />
-            <Button layoutX="129.0" layoutY="517.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="100.0" text="Eliminar" />
+            <Button layoutX="129.0" layoutY="517.0" mnemonicParsing="false" onAction="#eliminarUsuario" prefHeight="25.0" prefWidth="100.0" text="Eliminar" />
          </children>
       </Pane>
       <TableView fx:id="tbUsuarios" layoutX="278.0" layoutY="14.0" onMouseClicked="#seleccionarUsuario" prefHeight="540.0" prefWidth="608.0" />

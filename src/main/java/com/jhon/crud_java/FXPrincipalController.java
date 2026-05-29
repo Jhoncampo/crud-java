@@ -45,6 +45,9 @@ public class FXPrincipalController implements Initializable {
         Clases.CUsuarios objetoUsuarios = new Clases.CUsuarios();
         objetoUsuarios.MostarSexoCombo(cbsexo);
         objetoUsuarios.MostrarUsuarios(tbUsuarios);
+
+        txtid.setDisable(true);
+        txtnombreImagen.setDisable(true);
     }
 
     @FXML
@@ -79,6 +82,7 @@ public class FXPrincipalController implements Initializable {
         tbUsuarios.getColumns().clear();
         tbUsuarios.getItems().clear();
         objetoUsuarios.MostrarUsuarios(tbUsuarios);
+        objetoUsuarios.LimpiarCampos(txtid, txtNombres, txtApellidos, cbsexo, txtEdad, datenacimiento, selectedfile);
 
     }
 
@@ -97,6 +101,18 @@ public class FXPrincipalController implements Initializable {
         tbUsuarios.getColumns().clear();
         tbUsuarios.getItems().clear();
         objetoUsuarios.MostrarUsuarios(tbUsuarios);
+        objetoUsuarios.LimpiarCampos(txtid, txtNombres, txtApellidos, cbsexo, txtEdad, datenacimiento, selectedfile);
 
+    }
+
+    @FXML
+    private void eliminarUsuario(ActionEvent event){
+        Clases.CUsuarios objetoUsuarios = new Clases.CUsuarios();
+        objetoUsuarios.EliminarUsuario(txtid);
+
+        tbUsuarios.getItems().clear();
+        tbUsuarios.getColumns().clear();
+        objetoUsuarios.MostrarUsuarios(tbUsuarios);
+        objetoUsuarios.LimpiarCampos(txtid, txtNombres, txtApellidos, cbsexo, txtEdad, datenacimiento, selectedfile);
     }
 }
